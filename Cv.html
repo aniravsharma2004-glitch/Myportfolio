@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anirav Sharma | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#2563eb;
+--secondary:#60a5fa;
+--bg:#f4f7fc;
+--card:#ffffff;
+--text:#111827;
+--shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.dark{
+--bg:#0f172a;
+--card:#1e293b;
+--text:#f8fafc;
+--shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+transition:.4s;
+overflow-x:hidden;
+}
+
+/* Progress Bar */
+
+#progressBar{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+width:0;
+background:var(--primary);
+z-index:9999;
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 8%;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,.1);
+z-index:999;
+}
+
+.dark nav{
+background:rgba(15,23,42,.5);
+}
+
+.logo{
+font-size:1.4rem;
+font-weight:700;
+color:var(--primary);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:var(--text);
+font-weight:500;
+}
+
+.menu-btn{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+
+.toggle{
+cursor:pointer;
+font-size:22px;
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.hero h1{
+font-size:4rem;
+margin-bottom:10px;
+}
+
+.hero h2{
+color:var(--primary);
+height:50px;
+}
+
+.hero p{
+line-height:1.8;
+margin-top:15px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 28px;
+background:var(--primary);
+color:white;
+border-radius:30px;
+text-decoration:none;
+margin-top:25px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+/* Section */
+
+section{
+padding:90px 10%;
+}
+
+.title{
+font-size:2rem;
+margin-bottom:35px;
+position:relative;
+display:inline-block;
+}
+
+.title::after{
+content:'';
+position:absolute;
+bottom:-8px;
+left:0;
+width:70%;
+height:4px;
+background:var(--primary);
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+box-shadow:var(--shadow);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+/* Stats */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.stat{
+text-align:center;
+}
+
+.stat h3{
+font-size:2.5rem;
+color:var(--primary);
+}
+
+/* Skills */
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.skill{
+text-align:center;
+font-weight:600;
+}
+
+/* Timeline */
+
+.timeline{
+border-left:3px solid var(--primary);
+padding-left:25px;
+}
+
+.timeline-item{
+position:relative;
+margin-bottom:35px;
+}
+
+.timeline-item::before{
+content:'';
+position:absolute;
+left:-34px;
+top:5px;
+width:15px;
+height:15px;
+background:var(--primary);
+border-radius:50%;
+}
+
+/* Projects */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.project-card{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+box-shadow:var(--shadow);
+transition:.4s;
+}
+
+.project-card:hover{
+transform:scale(1.03);
+}
+
+/* Contact */
+
+.contact{
+text-align:center;
+}
+
+/* Device */
+
+#device{
+position:fixed;
+bottom:15px;
+right:15px;
+background:var(--primary);
+color:white;
+padding:10px 15px;
+border-radius:10px;
+font-size:14px;
+z-index:999;
+}
+
+/* Reveal */
+
+.hidden{
+opacity:0;
+transform:translateY(50px);
+transition:all .8s ease;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Footer */
+
+footer{
+padding:25px;
+text-align:center;
+}
+
+/* Laptop */
+
+@media(max-width:1200px){
+.hero h1{
+font-size:3.5rem;
+}
+}
+
+/* Tablet */
+
+@media(max-width:992px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.skills-grid{
+grid-template-columns:repeat(3,1fr);
+}
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.menu-btn{
+display:block;
+}
+
+nav ul{
+position:absolute;
+top:70px;
+left:-100%;
+width:100%;
+background:var(--card);
+flex-direction:column;
+padding:20px;
+transition:.4s;
+}
+
+nav ul.active{
+left:0;
+}
+
+.hero h1{
+font-size:2.2rem;
+}
+
+.hero h2{
+font-size:1.2rem;
+}
+
+.skills-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+section{
+padding:80px 20px;
+}
+}
+
+/* Small Phones */
+
+@media(max-width:480px){
+
+.hero h1{
+font-size:1.8rem;
+}
+
+.skills-grid{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="progressBar"></div>
+<div id="device"></div>
+
+<nav>
+
+<div class="logo">Anirav Sharma</div>
+
+<ul id="menu">
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div style="display:flex;gap:15px;align-items:center;">
+<div class="toggle" onclick="toggleTheme()">🌙</div>
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>ANIRAV SHARMA</h1>
+
+<h2 id="typing"></h2>
+
+<p>
+B.Tech Information Technology Student at Swami Keshvanand Institute of Technology, Jaipur.
+Passionate about Salesforce CRM, Software Development, Java, Cyber Security,
+Node.js, React.js and Full Stack Development.
+</p>
+
+<a href="Anirav_RESUME.pdf" class="btn">
+Download Resume
+</a>
+
+</div>
+
+</section>
+
+<section id="about" class="hidden">
+
+<h2 class="title">About Me</h2>
+
+<div class="card">
+Enthusiastic Information Technology student with strong interest in Software Development,
+Salesforce Administration and Cyber Security. Experienced through internships,
+Salesforce projects, Java desktop applications and web development projects.
+Seeking an opportunity to apply technical skills and contribute to organizational success.
+</div>
+
+</section>
+
+
+
+<section id="skills" class="hidden">
+
+<h2 class="title">Technical Skills</h2>
+
+<div class="skills-grid">
+
+<div class="card skill">Salesforce Trailhead</div>
+<div class="card skill">Java SE</div>
+<div class="card skill">C</div>
+<div class="card skill">C++</div>
+<div class="card skill">Python</div>
+<div class="card skill">JavaScript</div>
+<div class="card skill">React.js</div>
+<div class="card skill">Node.js</div>
+<div class="card skill">Express.js</div>
+<div class="card skill">MongoDB</div>
+<div class="card skill">MySQL</div>
+<div class="card skill">JDBC</div>
+<div class="card skill">Cyber Security</div>
+<div class="card skill">SOC Analysis</div>
+<div class="card skill">Flow Automation</div>
+
+</div>
+
+</section>
+
+<section id="experience" class="hidden">
+
+<h2 class="title">Experience</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>SOC Analyst Intern — RCAT Jaipur</h3>
+<p>Threat monitoring, security event analysis and incident response.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Salesforce Administrator Intern — Grass Pvt. Ltd.</h3>
+<p>Validation Rules, Formula Fields, Reports, Dashboards, Flow Automation.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Summer Internship — VGT Kota</h3>
+<p>Java SE, Swing, JDBC and Warehouse Management System development.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Frontend Internship</h3>
+<p>HTML, CSS, JavaScript and Responsive Design.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects" class="hidden">
+
+<h2 class="title">Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+<h3>🌱 AgroFarm</h3>
+<p>
+Agriculture focused website developed using HTML, CSS and JavaScript.
+</p>
+</div>
+
+<div class="project-card">
+<h3>✈️ SkyJet Airlines CRM</h3>
+<p>
+Salesforce airline management application with bookings, passengers,
+validation rules, reports, dashboards and automation flows.
+</p>
+</div>
+
+<div class="project-card">
+<h3>🏭 Warehouse Management System</h3>
+<p>
+Java Swing & JDBC application for inventory tracking,
+warehouse management and reporting.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="education" class="hidden">
+
+<h2 class="title">Education</h2>
+
+<div class="card">
+
+<h3>Swami Keshvanand Institute of Technology, Jaipur</h3>
+<p>B.Tech Information Technology (2023–2027)</p>
+<p><strong>CGPA:</strong> 9.10</p>
+
+<br>
+
+<h3>Emanuel Sr. Sec. School</h3>
+<p>Class XII - 72%</p>
+
+<br>
+
+<h3>St. Paul's Sr. Sec. School</h3>
+<p>Class X - 89%</p>
+
+</div>
+
+</section>
+
+<section id="contact" class="hidden">
+
+<h2 class="title">Contact</h2>
+
+<div class="card contact">
+
+<h3>Anirav Sharma</h3>
+
+<p>📧 aniravsharma2004@gmail.com</p>
+<p>📱 +91-9462446980</p>
+<p>📍 Jaipur, Rajasthan</p>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Anirav Sharma Portfolio
+</footer>
+
+<script>
+
+/* Typing */
+
+const words=[
+"Salesforce Administrator",
+"Java Developer",
+"IT Student",
+"Cyber Security Enthusiast",
+"Full Stack Learner"
+];
+
+let i=0;
+let j=0;
+let current="";
+let isDeleting=false;
+
+function type(){
+
+current=words[i];
+
+if(!isDeleting){
+j++;
+}else{
+j--;
+}
+
+document.getElementById("typing").innerHTML=
+current.substring(0,j);
+
+if(!isDeleting && j===current.length){
+isDeleting=true;
+setTimeout(type,1200);
+return;
+}
+
+if(isDeleting && j===0){
+isDeleting=false;
+i=(i+1)%words.length;
+}
+
+setTimeout(type,isDeleting?50:120);
+}
+
+type();
+
+/* Theme */
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+/* Mobile Menu */
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active");
+}
+
+/* Scroll Progress */
+
+window.addEventListener("scroll",()=>{
+
+let winScroll=document.documentElement.scrollTop;
+
+let height=
+document.documentElement.scrollHeight-
+document.documentElement.clientHeight;
+
+let scrolled=(winScroll/height)*100;
+
+document.getElementById("progressBar").style.width=
+scrolled+"%";
+});
+
+/* Reveal */
+
+const observer=
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+
+});
+
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+observer.observe(el);
+});
+
+/* Counter */
+
+document.querySelectorAll('.counter').forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.dataset.target;
+const count=+counter.innerText;
+
+const inc=target/50;
+
+if(count<target){
+
+counter.innerText=Math.ceil(count+inc);
+
+setTimeout(update,40);
+
+}else{
+
+counter.innerText=target;
+
+}
+};
+
+update();
+
+});
+
+/* Device */
+
+function detectDevice(){
+
+const w=window.innerWidth;
+
+if(w<480){
+device.innerHTML="📱 Mobile";
+}
+else if(w<992){
+device.innerHTML="📱 Tablet";
+}
+else if(w<1400){
+device.innerHTML="💻 Laptop";
+}
+else{
+device.innerHTML="🖥 Desktop";
+}
+}
+
+detectDevice();
+
+window.addEventListener('resize',detectDevice);
+
+</script>
+
+</body>
+</html>
